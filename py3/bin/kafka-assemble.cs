@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 
 """ #+begin_org
-* ~[Summary]~ :: A =CmndSvc= for assembling kafka.here: the .here dns entry and the nginx vhost of Kafbat UI.
+* ~[Summary]~ :: A =CmndSvc= for assembling kafka.internal: the .internal dns entry and the nginx vhost of Kafbat UI.
 #+end_org """
 
 ####+BEGIN: b:py3:cs:file/dblockControls :classification "cs-mu"
@@ -51,7 +51,7 @@ csInfo['cmndParts'] = 'IcmCmndParts[common] IcmCmndParts[param]'
 * [[elisp:(org-cycle)][| ~Description~ |]] :: [[file:/bisos/git/auth/bxRepos/blee-binders/bisos-core/PyFwrk/bisos-pip/bisos.cs/_nodeBase_/fullUsagePanel-en.org][BISOS CmndSvcs Panel]]   [[elisp:(org-cycle)][| ]]
 
 This is the assemble step of kafka-cbs.pcs: after the sbom has installed Kafka
-and Kafbat UI, it registers =kafka.here= (kafka-here-dns.pcs) and installs and
+and Kafbat UI, it registers =kafka.internal= (kafka-here-dns.pcs) and installs and
 enables its nginx vhost (kafka-wvd.pcs), which proxies to Kafbat UI on loopback.
 
 ** Status: Starting point
@@ -171,8 +171,8 @@ class examples(cs.Cmnd):
         #
 
         cs.examples.menuChapter('=Activation Commands=')
-        cmnd('hereDns', comment=" # kafka.here in /etc/hosts")
-        cmnd('webVirtDom', comment=" # kafka.here nginx vhost -> Kafbat UI")
+        cmnd('hereDns', comment=" # kafka.internal in /etc/hosts")
+        cmnd('webVirtDom', comment=" # kafka.internal nginx vhost -> Kafbat UI")
 
         cs.examples.menuChapter('=Full Update=')
         cmnd('fullUpdate', comment=" # hereDns + webVirtDom")

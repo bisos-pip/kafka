@@ -3,7 +3,7 @@
 
 """ #+begin_org
 * ~[Summary]~ :: A =CmndSvc= for admin-facing information about this host's
-  =kafka.here= Kafka (KRaft, single node) + Kafbat UI installation: listeners,
+  =kafka.internal= Kafka (KRaft, single node) + Kafbat UI installation: listeners,
   service status, paths, topics, consumer groups and config drift.
 #+end_org """
 
@@ -52,7 +52,7 @@ csInfo['cmndParts'] = 'IcmCmndParts[common] IcmCmndParts[param]'
 """ #+begin_org
 * [[elisp:(org-cycle)][| ~Description~ |]] :: [[file:/bisos/git/auth/bxRepos/blee-binders/bisos-core/PyFwrk/bisos-pip/bisos.cs/_nodeBase_/fullUsagePanel-en.org][BISOS CmndSvcs Panel]]   [[elisp:(org-cycle)][| ]]
 
-This is an admin-facing =CmndSvc= for this host's =kafka.here= installation ---
+This is an admin-facing =CmndSvc= for this host's =kafka.internal= installation ---
 Apache Kafka as a single-node KRaft broker+controller, and Kafbat UI as its web UI:
 the listeners and where things live, links for operating the =kafka-sysd.pcs= and
 =kafbat-ui-sysd.pcs= units, topic and consumer-group CLI invocations, and a
@@ -334,7 +334,7 @@ class servicesInfo(cs.Cmnd):
         literal("systemctl status kafbat-ui.service")
         literal("systemctl restart kafbat-ui.service")
 
-        cs.examples.menuSection('/kafka.here -- dns and nginx vhost/')
+        cs.examples.menuSection('/kafka.internal -- dns and nginx vhost/')
         literal("py3/bin/kafka-here-dns.pcs -i dnsCap_verify")
         literal("py3/bin/kafka-wvd.pcs -i webVd_verify")
         literal("py3/bin/kafka-assemble.cs -i fullUpdate   # both of the above, updated")

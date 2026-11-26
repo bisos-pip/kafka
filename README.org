@@ -24,7 +24,7 @@ A planted pointer leaf (=cbmProc.spcs=, at
 =sys/cbm/collective/hereWeb/kafka/=) subprocess-invokes a Capability Bundle
 Specification (=kafka-cbs.pcs=). The CBS declares package installation (sbom),
 the two =systemd= units (=kafka= and =kafbat-ui=), and the assembly step that
-makes Kafbat UI browsable as =http://kafka.here=.
+makes Kafbat UI browsable as =http://kafka.internal=.
 
 Debian packages neither Kafka nor Kafbat UI. The sbom therefore takes only the
 JRE from apt, and fetches the Apache Kafka binary tarball and the Kafbat UI jar
@@ -73,7 +73,7 @@ match.
 4.3.1 (single node, KRaft combined broker and controller) plus the Kafbat
 UI as a hereWeb CBS/CBM, deployed the BISOS way rather than via a Docker
 Compose quick-start. *As of 2026-10-14 it is materialized on one host
-(bisos3 dev host, by hand)*: broker on 24007, Kafbat UI at http://kafka.here; see =AI-WorkPlan.org= 2.3.
+(bisos3 dev host, by hand)*: broker on 24007, Kafbat UI at http://kafka.internal; see =AI-WorkPlan.org= 2.3.
 Transactions on a single broker need =transaction.state.log.replication.factor=1=
 and =transaction.state.log.min.isr=1=.
 
@@ -288,7 +288,7 @@ transactional send would fail.
 1) *"Kafka is a message queue."* In a queue, reading removes the message.
    In Kafka reading removes nothing; records expire by retention. Two consumer
    groups each get every record. Use /log/ for the model.
-2) *Treating kafka.here as Kafka.* =http://kafka.here= is Kafbat UI, a
+2) *Treating kafka.internal as Kafka.* =http://kafka.internal= is Kafbat UI, a
    separate open-source web application that is itself a Kafka /client/. Kafka
    proper is the broker on =127.0.0.1:24007=, and it does not speak HTTP.
    Pointing a browser or =curl= at the broker port gets garbage.
@@ -339,7 +339,7 @@ transactional send would fail.
 |                      | (=kafka.service=)                        | (controller)                          |
 |----------------------+----------------------------------------+---------------------------------------|
 | Kafbat UI            | A web client of the broker             | =127.0.0.1:24009=, via nginx as         |
-|                      | (=kafbat-ui.service=)                    | =http://kafka.here=                     |
+|                      | (=kafbat-ui.service=)                    | =http://kafka.internal=                     |
 |----------------------+----------------------------------------+---------------------------------------|
 | Topics and records   | Files under the broker's data          | =/var/lib/kafka/data=                   |
 |                      | directory                              |                                       |
@@ -434,7 +434,7 @@ Kafbat UI has no authentication.
 | Broker (PLAINTEXT)   | =127.0.0.1:24007=   | =kafka=           |
 | KRaft controller     | =127.0.0.1:24008=   | =kafkaController= |
 | Kafbat UI            | =127.0.0.1:24009=   | =kafbatUi=        |
-| Kafbat UI, via nginx | =http://kafka.here= | ---             |
+| Kafbat UI, via nginx | =http://kafka.internal= | ---             |
 
 Clients use =bootstrap.servers=127.0.0.1:24007=.
 
@@ -466,9 +466,9 @@ pipx install bisos.kafka
 
 The following commands are made available:
 
-- =kafkaAdmin.cs= --- day-to-day admin CS for this host's =kafka.here= installation.
+- =kafkaAdmin.cs= --- day-to-day admin CS for this host's =kafka.internal= installation.
 - =quickKafka.cs= --- direct-command cheat sheet for the Kafka CLI tools and the two =systemd= units.
-- =kafka-assemble.cs= --- assembly step: =kafka.here= dns entry and nginx vhost.
+- =kafka-assemble.cs= --- assembly step: =kafka.internal= dns entry and nginx vhost.
 - =cbmProc-kafka.spcs= --- planted CBM pointer that materializes the CBS at this host.
 
 The planted =.pcs= files (=kafka-cbs.pcs=, =kafka-sbom.pcs=, =kafkaUsage-sbom.pcs=,
@@ -583,8 +583,8 @@ Stage 2. Tests: =tests/test_kafkaFileTransfer.py= (no broker) and =tests/integra
 - =py3/bin/kafkaCbs-sbom.pcs= --- the sbom of =kafka-cbs.pcs=: runs the two above. It exists because a CBS names one sbom.
 - =py3/bin/kafka-sysd.pcs=, =py3/bin/kafbat-ui-sysd.pcs= --- the two units.
 - =py3/bin/kafka-assemble.cs= --- assembly step (dns + vhost).
-- =py3/bin/kafka-here-dns.pcs= --- =.here= fake-domain DNS registration for =kafka.here=.
-- =py3/bin/kafka-wvd.pcs= --- nginx vhost for =kafka.here=, proxying (unbuffered, for Kafbat UI's message streaming) to Kafbat UI on loopback.
+- =py3/bin/kafka-here-dns.pcs= --- =.internal= fake-domain DNS registration for =kafka.internal=.
+- =py3/bin/kafka-wvd.pcs= --- nginx vhost for =kafka.internal=, proxying (unbuffered, for Kafbat UI's message streaming) to Kafbat UI on loopback.
 - =py3/bin/kafkaAdmin.cs=, =py3/bin/quickKafka.cs= --- admin CS and cheat sheet.
 - =py3/tests/verify.sh= --- smoke test for =kafkaAdmin.cs= and =quickKafka.cs=.
 - =py3/setup.py=, =py3/pypiProc.sh= --- PyPI packaging (setup.py is dblock-driven; do not hand-edit).

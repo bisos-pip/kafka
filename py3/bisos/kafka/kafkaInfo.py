@@ -105,7 +105,7 @@ class KafkaInfo:
     nodeId: int = 1
 
     # Every listener binds loopback only: the broker is for this host's tenants and
-    # Kafbat UI has no authentication. nginx (kafka.here) reaches Kafbat over loopback.
+    # Kafbat UI has no authentication. nginx (kafka.internal) reaches Kafbat over loopback.
     listenIp: str = "127.0.0.1"
 
     # The cluster name Kafbat UI displays.
@@ -114,8 +114,8 @@ class KafkaInfo:
     heapOpts: str = "-Xms512m -Xmx1g"
     kafbatJavaOpts: str = "-Xmx512m"
 
-    # Kafbat UI is what humans browse, as http://kafka.here
-    fqdn: str = "kafka.here"
+    # Kafbat UI is what humans browse, as http://kafka.internal
+    fqdn: str = bannaTcpPorts.hereFqdn('kafka')     # kafka.internal
 
     # The Debian package of the JRE. Kafka 4.x needs Java 17+, but Kafbat UI 1.5.0 is built
     # for Java 25 (class file 69): 21 failed with UnsupportedClassVersionError. One JRE for both.

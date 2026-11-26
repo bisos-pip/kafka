@@ -53,7 +53,7 @@ csInfo['cmndParts'] = 'IcmCmndParts[common] IcmCmndParts[param]'
 * [[elisp:(org-cycle)][| ~Description~ |]] :: [[file:/bisos/git/auth/bxRepos/blee-binders/bisos-core/PyFwrk/bisos-pip/bisos.cs/_nodeBase_/fullUsagePanel-en.org][BISOS CmndSvcs Panel]]   [[elisp:(org-cycle)][| ]]
 
 This is a =CmndSvc= that provides a quick cheat-sheet of direct Kafka CLI
-(=kafka-*.sh=) and =systemctl=/=journalctl= commands for the =kafka.here=
+(=kafka-*.sh=) and =systemctl=/=journalctl= commands for the =kafka.internal=
 installation on this host, plus hints for reading Kafbat UI. Modelled on
 =bisos.airflow='s =quickAirflow.cs=.
 

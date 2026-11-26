@@ -29,10 +29,13 @@ in the consumer's repository. See "Key Design Decisions".
 Last updated: 2026-10-16 (Stage 2 complete through 2.8; all work committed, last ad54341).
 
 * Current State
+- 2026-11-26 (from a bisos-pip/b session): every =<name>.here= in this repo is now =<name>.internal=
+  (=.here= is an https-only gTLD in Chrome; bisos-pip/banna AI-WorkPlan.org Stage 4, banna's
+  =tcpPorts.hereFqdn=). Text renamed, not tested here; AI-WorkPlan.org keeps =.here= as history.
   - bisos.kafka packages Apache Kafka 4.3.1 (single node, KRaft combined broker+controller) plus Kafbat UI
     1.5.0 as its web UI, as a hereWeb-collective CBS/CBM. Installed editable in bisos3. Materialized on one
     Debian 13 dev host (2026-10-14): broker 24007, controller 24008, Kafbat UI 24009 behind nginx as
-    http://kafka.here; driftCheck agrees. The user will repeat it on another platform.
+    http://kafka.internal; driftCheck agrees. The user will repeat it on another platform.
   - Stage 2 is built, tested and committed: =kafkaFileSend.cs= / =kafkaFileReceive.cs= carry files through
     Kafka as headed, transactional records and rebuild them exactly, and open with a runnable "Try it" pair
     (/etc/os-release to /tmp/kafkaFileDemo, 2.8). The sbom is split into server, usage and CBS sboms (2.7).
@@ -77,13 +80,13 @@ Last updated: 2026-10-16 (Stage 2 complete through 2.8; all work committed, last
     (19 checks against this host's broker, ~3 min), =tests/clientCompare/= (client comparison,
     kerberosHandshakeTest.sh with a private KDC and broker), =py3/tests/verify.sh= (smoke + invariants).
   - Ports (bisos.banna): kafka=24007, kafkaController=24008, kafbatUi=24009, all on 127.0.0.1.
-    kafka.here -> 127.0.22.113 (banna hereIp, via /etc/hosts) -> nginx :80 -> 127.0.0.1:24009.
+    kafka.internal -> 127.0.22.113 (banna hereIp, via /etc/hosts) -> nginx :80 -> 127.0.0.1:24009.
   - Account kafka uid/gid 503 (bisos.banna.sysAccts).
 
 * What Works
   Verified on one Debian 13 host:
   - Materialization (2026-10-14): sbom_fullUpdate and cbs_materialize; both units run; Kafbat UI shows the
-    cluster ONLINE (1 broker, KRAFT); http://kafka.here 200; console produce/consume; driftCheck agrees;
+    cluster ONLINE (1 broker, KRAFT); http://kafka.internal 200; console produce/consume; driftCheck agrees;
     the sbom is idempotent.
   - Transactions on the single node (commit; aborted records invisible to read_committed).
   - Kerberos: a real SASL_SSL + GSSAPI handshake against a private KDC and broker, for confluent-kafka (Debian's
@@ -123,7 +126,7 @@ Last updated: 2026-10-16 (Stage 2 complete through 2.8; all work committed, last
   - *Public-only repo* (user, 2026-10-14): nothing about any particular consumer. bisos.kafka is a mechanism;
     every consumer-specific value (topic, key, headers, identity headers, output path, security settings) is a
     parameter that the consumer's repository supplies. Test data and docs use neutral names.
-  - hereWeb (like airflow), not bedrock (like postgres): kafka has a web UI at kafka.here.
+  - hereWeb (like airflow), not bedrock (like postgres): kafka has a web UI at kafka.internal.
   - *Service and usage sboms* (user, 2026-10-15; 2.7): kafka-sbom.pcs does NOT pull in kafkaUsage-sbom.pcs
     (materializing only the server is normal); the CBS does both, through kafkaCbs-sbom.pcs, because
     cba_seed.setup(sbom=...) takes one string. "Usage", not "Client" (dbClients in bisos.postgres is fine: its
@@ -152,9 +155,9 @@ Last updated: 2026-10-16 (Stage 2 complete through 2.8; all work committed, last
   - kafbat-ui Wants= (not Requires=) kafka.service: the UI stays up while the broker restarts.
   - No ExecStop= on kafka.service: systemd's SIGTERM is Kafka's graceful shutdown; kafka-server-stop.sh signals
     every Kafka on the host. SuccessExitStatus=143.
-  - banna (commit 115db49 in bisos-pip/banna): .here IPs are stored per port (hereIp/hereName), not derived from
+  - banna (commit 115db49 in bisos-pip/banna): .internal IPs are stored per port (hereIp/hereName), not derived from
     sorted position, which would have shifted six existing names by 3 when the kafka ports were added.
-    kafbatUi carries hereName="kafka"; broker and controller have no .here name; _dev ports keep theirs
+    kafbatUi carries hereName="kafka"; broker and controller have no .internal name; _dev ports keep theirs
     (Mohsen's decision). tcpPorts.hereIpOf() lets wvd files avoid depending on /etc/hosts being current.
   - The kafka account's uid/gid 503 come from bisos.banna.sysAccts (banna Stage 3), through
     sysAccts.useraddScript(): created with 503 when absent, a warning if an existing account differs, a refusal

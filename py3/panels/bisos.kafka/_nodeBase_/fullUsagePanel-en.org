@@ -44,7 +44,7 @@
 ** +
 ** Overview
 bisos.kafka runs Apache Kafka on a BISOS host as a hereWeb-collective capability:
-a single-node broker in KRaft mode, and Kafbat UI as its web UI at http://kafka.here.
+a single-node broker in KRaft mode, and Kafbat UI as its web UI at http://kafka.internal.
 See [[file:../../../../README.org][README.org]] for what is installed where, the listeners and the units.
 ** Entry points
 - [[file:../../../bin/kafkaAdmin.cs][kafkaAdmin.cs]] --- hostInfo, servicesInfo, topicsInfo, consumerGroupsInfo, driftCheck

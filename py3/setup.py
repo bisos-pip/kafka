@@ -43,7 +43,7 @@ def longDescription():
 # b:py3:pypi:setup/version Arguments  :forSys t :forPyPi t :constant "666"
 ####+BEGIN: b:py3:pypi:setup/version :comment "Auto Detected"
 
-# ./pypiUploadVer DID NOT exist -- forPypiVersion=0.1 -- forLocalVersion=0.1 -- constant=NA
+# ./pypiUploadVer DID NOT exist -- forPypiVersion=0.11 -- forLocalVersion=0.1 -- constant=NA
 def pkgVersion():
         return '0.1'
 
@@ -83,8 +83,10 @@ scripts = [
 'bin/kafka-sysd.pcs',
 'bin/kafka-wvd.pcs',
 'bin/kafkaAdmin.cs',
+'bin/kafkaCbs-sbom.pcs',
 'bin/kafkaFileReceive.cs',
 'bin/kafkaFileSend.cs',
+'bin/kafkaUsage-sbom.pcs',
 'bin/quickKafka.cs',
 ]
 ####+END:
