@@ -467,11 +467,11 @@ class driftCheck(cs.Cmnd):
         ):
             print(f"* {livePath}")
             if not livePath.exists():   # stat needs no root; reading does
-                print("  not installed")
+                _problem("  not installed")
                 continue
             liveText = pyRunAs.as_root_readFromFile(livePath)
             if not liveText:
-                print(f"  cannot read {livePath}")
+                _problem(f"  cannot read {livePath}")
                 continue
             drift = kvDrift(liveText, generated)
             for key in drift["missing"]:
@@ -487,24 +487,44 @@ class driftCheck(cs.Cmnd):
             unitPath = pathlib.Path(f"/etc/systemd/system/{unitName}.service")
             print(f"* {unitPath}")
             if not unitPath.exists():
-                print("  not installed")
+                _problem("  not installed")
                 continue
             lacking = unitDrift(unitPath.read_text(), envFile)
             if lacking:
                 for line in lacking:
-                    print(f"  missing  {line}")
+                    _problem(f"  missing  {line}")
             else:
                 print("  identity lines agree (User, Group, EnvironmentFile)")
 
         print(f"* {kafkaInfo.homeLink}")
         if not kafkaInfo.homeLink.exists():
-            print("  not installed")
+            _problem("  not installed")
         elif kafkaInfo.homeLink.resolve() != kafkaInfo.distDir:
-            print(f"  points at {kafkaInfo.homeLink.resolve()}, kafkaInfo pins {kafkaInfo.distDir}")
+            _problem(f"  points at {kafkaInfo.homeLink.resolve()}, kafkaInfo pins {kafkaInfo.distDir}")
         else:
             print(f"  points at the pinned {kafkaInfo.distName}")
 
+        print(_verdictLine("kafka"))
         return cmndOutcome
+
+
+# The verdict of driftCheck, for bisos.capability's cbm_verify, which reads the last line
+# "<name> verify: ok|fail ..." and not the exit code (bisos-pip/b Stage 4). A diff against a
+# generator is a finding, not a problem: hand overrides are legitimate. A problem is what
+# _problem() prints: something not installed, unreadable, unpinned or missing.
+_problems: list[str] = []
+
+
+def _problem(line: str) -> None:
+    print(line)
+    _problems.append(line.strip())
+
+
+def _verdictLine(name: str) -> str:
+    if not _problems:
+        return f"{name} verify: ok"
+    shown = "; ".join(_problems[:3]) + (f"; and {len(_problems) - 3} more" if len(_problems) > 3 else "")
+    return f"{name} verify: fail {len(_problems)} problem(s): {shown}"
 
 
 ####+BEGIN: blee:bxPanel:foldingSection :outLevel 0 :sep nil :title "Main" :anchor ""  :extraInfo "Framework DBlock"

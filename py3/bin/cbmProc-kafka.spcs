@@ -26,4 +26,6 @@ from bisos.capability import cbmProc_seedInfo
 cbmProc_seedInfo.setup(
     capabilityName="kafka",
     cbsSpec="/bisos/git/bxRepos/bisos-pip/kafka/py3/bin/kafka-cbs.pcs",
+    verifyUnits=["kafka", "kafbat-ui"],
+    verifySpec="kafkaAdmin.cs -i driftCheck",
 )
